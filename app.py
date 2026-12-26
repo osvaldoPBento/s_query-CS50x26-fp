@@ -1,3 +1,9 @@
+"""
+s_query — Browser-based 'ETL' Data Transformation Engine
+Author: Osvaldo P. Bento
+Repository: https://github.com/osvaldoPBento/s_query-CS50x26-fp
+License: MIT
+"""
 import json
 import os
 import io
