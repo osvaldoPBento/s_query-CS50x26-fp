@@ -1,0 +1,281 @@
+/* ========================================================================
+   BLANK CANVAS & ESTRUTURA DE ALTURA DA JANELA
+   ======================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* outline: 1px solid red !important; */ /* Debbug */
+}
+
+html, body {
+  width: 100%;
+  height: 100vh; /* Altura exata da janela visível */
+  max-width: 100%;
+  max-height: 100vh;
+  overflow: hidden; /* Impede a página externa de rolar */
+}
+.block-nav{
+    height: fit-content;
+    display: flex;
+    width: 100%;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+}
+body {
+  background-color: var(--bg-c-pg);
+  color: var(--font-color);
+  display: grid;
+  grid-template-rows: auto 1fr; /* Linha 1: header (tamanho automático) | Linha 2: main (todo o resto da tela) */
+}
+
+header {
+  width: 100%;
+  min-width: 0;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  min-width: 0; /* Impede que o conteúdo interno estoure a largura do Grid */
+  min-height: 0; /* CRUCIAL: Permite que o filho (editor) tenha barra de rolagem vertical */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* # ========================================================================
+   COLORS THEMES
+   ========================================================================== */
+/* Icons Switch  */
+  .icon-moon { display: none; }
+  .icon-sun { display: block; }
+  html.bright-mode .icon-moon { display: block; }
+  html.bright-mode .icon-sun { display: none; }
+:root{
+  --bg-c-pg: #0d1117;
+  --font-color: #f9fafb;
+  --border-color: #f9fafb;
+  --icon-bt-hover-c:rgba(255, 255, 255, 0.08);
+  --tb-idx-color: #242f2d;
+  --icon-filter : none;
+  --text-workbench : #242f2d;
+  --link-hoovering : rgb(13, 13, 82);
+/* Scroll bars*/
+  --scroll-track: #161b22;
+  --scroll-thumb: #30363d;
+  --scroll-thumb-hover: #484f58;
+  --box-hovering: #4b5563;
+}
+html.bright-mode {
+  --bg-c-pg: #f9fafb;
+  --font-color: #0d1117;
+  --border-color: #0d1117;
+  --icon-bt-hover-c: #e7e8e8;
+  --tb-idx-color: #23262c;
+  --icon-filter : brightness(0);
+  --text-workbench : #c1c7cd;
+  /* Scroll bars*/
+  --scroll-track: #eaefee;
+  --scroll-thumb: #c1c7cd;
+  --scroll-thumb-hover: #9ba3ab;
+  --link-hoovering : rgb(13, 13, 82);
+  --box-hovering: #889ab5;
+}
+body, html.bright-mode {
+  margin: 0;
+  background-color: var(--bg-c-pg);
+  color: var(--font-color);
+}
+/* THIS IS SINCE THE LAYOUT.HTML 
+/* This one is in editor and works */
+.block-nav, .nav-buttons-editor{
+  border: 1px solid var(--border-color);
+}
+/* ==========================================================================
+   ICONS AND BUTTONS
+   ========================================================================== */
+.icon-button, .toolbar button {
+  background: none;
+  border: none;
+  padding: 8px;            /* Reduzido levemente para um encaixe mais justo */
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;      /* Mantém o efeito circular de fundo */
+  transition: background-color 0.2s ease;
+  width: max-content;
+  height: max-content;
+}
+/* SIZE 1st */
+.btn-icon {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  filter: var(--icon-filter);
+  transition: filter 0.2s ease;
+}
+/* SIZE 2nd */
+.btn-icon-nav {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  filter: var(--icon-filter);
+  transition: filter 0.2s ease;
+}
+/* SIZE 3rd */
+.btn-icon-2 {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  filter: var(--icon-filter);
+  transition: filter 0.2s ease;
+}
+/* Tamanho 4th */
+.btn-icon-3 {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  filter: var(--icon-filter);
+  opacity: 0.8;
+  transition: filter 0.2s ease;
+}
+/* Circle interections effects */
+.icon-button:hover, .toolbar button:hover {
+  background-color: var(--icon-bt-hover-c); /* Cinza claro sutil que aparece bem no fundo escuro #0d1117 */
+}
+.icon-button:hover .btn-icon,
+.icon-button:hover .btn-icon-nav,
+.icon-button:hover .btn-icon-2,
+.icon-button:hover .btn-icon-3 {
+  opacity: 1;
+}
+.select_2{
+  transform: translateY(-20px);
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--text-workbench);
+  color: var(--font-color);
+  border: 0.5px solid var(--border-color);
+  border-radius: 18px;
+  padding: 6px 50px 6px 6px;
+  cursor: pointer;
+  background-image: url('/static/images/keyboardArrowDown1000.png');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+select:hover {
+  background-color: var(--box-hovering);
+}
+select option {
+  background-color: var(--text-workbench);
+  color: var(--font-color)
+}
+/* ==========================================================================
+   DATA-TOOLTIP CONFIGURATION
+   ========================================================================== */
+.toolbar button[data-tooltip], 
+.icon-button[data-tooltip],
+nav button[data-tooltip],
+nav a[data-tooltip],
+a[data-tooltip],
+select[data-tooltip],
+[data-tooltip] {
+    position: relative;
+    display: inline-flex; 
+    text-decoration: none; /* Clean underlined-link-effect */
+}
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 115%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    background-color: var(--font-color);
+    color: var(--bg-c-pg);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 99999;      
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Mouse HOVER Effect */
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0); /* Desce suavemente para a posição final */
+}
+/* # ========================================================================
+   ALIGNMENT VARIATIONS FOR SCREEN EDGES
+   ========================================================================== */
+/* ── LEFT EDGE ── */
+[data-tooltip].tooltip-left::after {
+    left: 0;
+    transform: translateX(0) translateY(-5px);
+}
+[data-tooltip].tooltip-left:hover::after {
+    transform: translateX(0) translateY(0);
+}
+/* ── RIGHT EDGE ── */
+[data-tooltip].tooltip-right::after {
+    left: auto;
+    right: 0;
+    transform: translateX(0) translateY(-5px);
+}
+[data-tooltip].tooltip-right:hover::after {
+    transform: translateX(0) translateY(0);
+}
+/* ==========================================================================
+   CUSTOM SCROLLBARS (DARK & BRIGHT MODE)
+   ========================================================================== */
+/* Suporte para Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+/* Suporte para Chrome, Edge, Opera e Safari */
+::-webkit-scrollbar {
+  width: 8px;  /* Largura da barra vertical */
+  height: 8px; /* Altura da barra horizontal */
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 4px;
+  border: 2px solid var(--scroll-track); /* Cria um respiro visual em volta da barra */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+/* Canto inferior direito onde a barra vertical e horizontal se encontram */
+::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
+}
+
+ul {
+  list-style: none;  /* Removes the bullet dots */
+  padding-left: 0;   /* Removes the default left indentation space */
+  margin: 0;         /* Optional: resets default top/bottom list spacing */
+}

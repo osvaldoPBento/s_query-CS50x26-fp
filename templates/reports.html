@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+{% endblock %}
+
+{% block plus_navi_button %}
+    <a href="/" class="icon-button tooltip-left" data-tooltip="GO BACK HOME">
+        <img src="{{ url_for('static', filename='images/home1000.png') }}" class="btn-icon-nav">
+    </a>
+    <a href="/fileFolder" class="icon-button" data-tooltip="Go Back To Files Folder">
+        <img src="{{ url_for('static', filename='images/openFolder1000.png') }}" class="btn-icon-nav">
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="report-page-container">
+    <div class="report-action-buttons">
+        <form action="/reports-views" method="POST">
+            <button type="submit" name="action" value="view_report" class="icon-button element_1 tooltip-left" data-tooltip="See the selected report">
+                <img src="{{ url_for('static', filename='images/textSnippet1000.png') }}" alt="" class="btn-icon-nav">
+            </button>
+            <select class="select_2" name="SelectedReport">
+                <option value="" disabled selected>See this report...</option>
+                {% for report in reports_saved %}
+                    <option value="{{ report }}">{{ report }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <div class="column-2_report">
+        <h2 class="report-header">Script's Execution Report</h2>
+        {% if report_file %}
+            <!-- Box with scroll bar: shows every line except the last summary line -->
+            <div class="log-scroll-box">
+                <ul class="log-list">
+                    {% for line in report_file[:-1] %}
+                        <li class="log-item">{{ line }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="summary-box">
+                {{ report_file[-1] | trim }}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                There are no reports to show at the moment.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

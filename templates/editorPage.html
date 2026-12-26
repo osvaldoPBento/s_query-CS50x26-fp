@@ -1,0 +1,257 @@
+{% extends "layout.html" %}
+
+{% block title %}Editor{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
+    <script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+{% endblock %}
+
+{% block plus_navi_button %}
+    <div class="nav-buttons-editor">
+        <a href="/" class="icon-button tooltip-left" data-tooltip="QUIT Current Work And GO BACK HOME">
+            <img src="{{ url_for('static', filename='images/home1000.png') }}" class="btn-icon-nav">
+        </a>
+        <a href="/fileFolder" class="icon-button tooltip-left" data-tooltip="QUIT Current Work And OPEN User's FOLDER">
+            <img src="{{ url_for('static', filename='images/openFolder1000.png') }}" class="btn-icon-nav">
+        </a>
+    </div>
+{% endblock %}
+
+{% block content %}
+<form action="/editorPage" method="POST" class="editor-page-container">
+    <div class="editor-screen">
+        <!-- UPPER PART (100% Width) -->
+        <div class="upper-part">
+            <div class="toolbar">    
+                <div class="btn-func">
+                    <button class="icon-button tooltip-left" type="submit" name="action" value="del_col" data-tooltip="DELETE Selected COLUMN">
+                        <img src="{{ url_for('static', filename='images/delete1000.png') }}" class="btn-icon-2">
+                    </button>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="doub_col" data-tooltip="DUPLICATE Selected Column">
+                        <img src="{{ url_for('static', filename='images/contentCopy1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="new_index_col" data-tooltip="INDEX Column">
+                        <img src="{{ url_for('static', filename='images/formatListNumbered.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="new_col" data-tooltip="COLUMN's rows filled With">
+                        <img src="{{ url_for('static', filename='images/difference1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="newArg" placeholder="New Column Content" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="merge_col" data-tooltip="COMBINE Rows (with)">
+                        <img src="{{ url_for('static', filename='images/combineColumns1000.png') }}" alt="" class="btn-icon-2">
+                    </button>    
+                        <input autocomplete="off" name="mergeArg" placeholder="Comb Cols With" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="samp_col" data-tooltip="COPY Rows By INDEX">
+                        <img src="{{ url_for('static', filename='images/checklistRtl1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="rowsList" placeholder="Rows Index Copy" type="text">
+                        <select name='selec_type' style="padding: 5px; width: 150px;">
+                            <option value="" disabled selected>Mult/Des/Continuous</option>
+                            <option value="Continuous" selected>Continuous</option>
+                            <option value="Descontinuous">Descontinuous</option>
+                            <option value="Multicontinuous">(NewFunctionSoon)</option>
+                        </select>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="picker_rows" data-tooltip="SAMPLE By Chars Comparisson">
+                        <img src="{{ url_for('static', filename='images/contentCut1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <!--<input autocomplete="off" name="compSymbol" placeholder="Comp Symbol" type="text">-->
+                        <select name='compSymbol' style="padding: 5px; width: 120px;">
+                            <option value="" disabled selected>Comparation</option>
+                            <option value=">" selected>Greater</option>
+                            <option value="<">Less</option>
+                            <option value="==">Equals</option>
+                            <option value="!=">Different</option>
+                        </select>
+                        <input autocomplete="off" name="pickRowsWhen" placeholder="Num Of Char" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="split_col" class="tooltip-left" data-tooltip="SPLIT Column WITH char by POSITION and OCURRENCY">
+                        <img src="{{ url_for('static', filename='images/splitScene1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="splitArg" placeholder="Split In" type="text">
+                        <input autocomplete="off" name="splitPos" placeholder="Position" type="text">
+                        <select name='splitFrom' style="padding: 5px; width: 80px;">
+                        <option value="" disabled selected>Start/End...</option>
+                            <option value="Start" selected>Start</option>
+                            <option value="End">End</option> 
+                        </select>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="del_Even_Odd" data-tooltip="DELETE ODD or EVEN Rows">
+                        <img src="{{ url_for('static', filename='images/deleteSweep1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                    <select name='EvenOddRows' style="padding: 5px; width: 70px;">
+                    <option value="" disabled selected>Odd/Even...</option>
+                        <option value="Even" selected>Even</option>
+                        <option value="Odd">Odd</option> 
+                    </select>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="del_Row_With" data-tooltip="DELETE Rows WITH String">
+                        <img src="{{ url_for('static', filename='images/segment1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="delWithString" placeholder="Del With" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="del_rows" data-tooltip="DELETE TOP or BOTTOM N Rows">
+                        <img src="{{ url_for('static', filename='images/tableRowsNarrow1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                    <select name='delAt' style="padding: 5px; width: 80px;">
+                        <option value="" disabled selected>Top/Bottom...</option>
+                        <option value="Top" selected>Top</option>
+                        <option value="Bottom">Bottom</option> 
+                    </select>
+                    <input autocomplete="off" name="delUnits" placeholder="Del N Rows" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="del_empty_rows" data-tooltip="DELETE Rows If EMPTY">
+                        <img src="{{ url_for('static', filename='images/checkBoxOutlineBlank1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="save_query" data-tooltip="SAVE STEPS as SCRIPT">
+                        <img src="{{ url_for('static', filename='images/receiptLong1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="saveQuerySteps" placeholder="Save Query Steps" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="run_script" class="tooltip-left" data-tooltip="RUN Script in CURRENT Work">
+                        <img src="{{ url_for('static', filename='images/precisionManufacturing1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                    <select name='runQueryName' style="padding: 5px; width: 200px;">
+                        <option value="" disabled selected>Run This Query...</option>
+                        {% for script in scripts_saved %}
+                            <option value="{{ script }}">{{ script }}</option>
+                        {% endfor %}
+                    </select>
+                </div>    
+                <div class="btn-func">
+                    <button type="submit" name="action" value="export_file" data-tooltip="SAVE Current WORK">
+                        <img src="{{ url_for('static', filename='images/fileSave1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                        <input autocomplete="off" name="saveWork" placeholder="Save Work" type="text">
+                </div>    
+                <div class="btn-func">
+                    <button class="icon-button tooltip-right" type="submit" name="action" value="clear_query_table_data" data-tooltip="ERASE Current WORK">
+                        <img src="{{ url_for('static', filename='images/removeFromQueue1000.png') }}" alt="" class="btn-icon-2">
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="visualization-panel">
+            <!-- LEFT PART (15% Width Sidebar) -->
+            <div id="lateral-panel-l" class="lateral-panel-l side-panel left-part">
+                <div class="lateral-panel-header">
+                    <span class="nav-label brand-name-l">Queries</span>
+                    <nav class="lateral-panel-nav">
+                    <ul>
+                        {% for query_name in query_names %}
+                            <li>
+                                <a>{{ query_name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                </div>
+                <div class="drawer">
+                    <!-- Tip-Arrow Toggle Button -->
+                    <button id="lateral-panel-toggle" type="button"  class="tip-arrow-btn arrow-left icon-button tooltip-right" data-tooltip="Left Collapse Queries"
+                        data-target="lateral-panel-l" aria-expanded="true">
+                        <img src="{{ url_for('static', filename='images/chevronBackward1000.png') }}" class="btn-icon-3">
+                    </button>
+                </div>
+            </div>
+            <!-- CENTER PART (70% Width Table Area) -->
+            <div class="center-part">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                {# 1. Create the column headers dynamically #}
+                                {% for column_name in query_data.keys() %}
+                                    <th>{{ column_name }}<input type="checkbox" name="checked_col" value="{{ column_name }}"></th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {# 2. Finds out the maximum number of rows across all columns to determine how many rows the table will have #}
+                            {% set max_rows = namespace(value=0) %}
+                            {% for column_name, rows in query_data.items() %}
+                                {% if rows | length > max_rows.value %}
+                                    {% set max_rows.value = rows | length %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {# 3. Iterate over the maximum number of rows (using loop.index0 to get the index) #}
+                            {% for row_idx in range(max_rows.value) %}
+                                <tr>
+                                    {# 4. For each row, iterate through each column and inject the correct data #}
+                                    {% for column_name, rows in query_data.items() %}
+                                        <td>
+                                            {# Verifica se esta coluna possui um dado para este índice específico #}
+                                            {% if rows[row_idx] is defined %}
+                                                {{ rows[row_idx].content }}
+                                            {% else %}
+                                                <!-- Keeps the cell empty if this column owns less items than the others -->
+                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-resume">
+                    {% set n_lines = total_lines %}
+                    {% set n_columns = query_data | length %}
+
+                    {% set t_line = 'lines' if n_lines > 1 else 'line' %}
+                    {% set t_col = 'columns' if n_columns > 1 else 'column' %}
+
+                    {% if n_columns > 0 and n_lines > 0 %}
+                        <p>Table contains : {{ n_columns }} {{ t_col }} and {{ n_lines }} {{ t_line }}</p>
+                    {% else %}
+                        <p> </p>
+                    {% endif %}
+                </div>
+            </div>
+            <!-- RIGHT PART (15% Width Sidebar) -->
+            <div id="lateral-panel-r" class="lateral-panel-r" side-panel right-part">
+                <!-- Collapsible Mini-Rail Sidebar -->
+                <div class="drawer">
+                    <!-- Tip-Arrow Toggle Button -->
+                    <button id="lateral-panel-toggle-r" type="button"  class="tip-arrow-btn arrow-right icon-button tooltip-left" data-tooltip="Left Collapse Queries"
+                        data-target="lateral-panel-r" aria-expanded="true">
+                        <img src="{{ url_for('static', filename='images/chevronForward1000.png') }}" class="btn-icon-3">
+                    </button>
+                </div>
+                <div class="lateral-panel-header">
+                    <span class="nav-label brand-name-r">Applied steps</span>
+                    <nav class="lateral-panel-nav">
+                    <ul>
+                    {% for step in query_steps %}
+                        <li>
+                        <a>{{ step }}</a>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock%}

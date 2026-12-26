@@ -1,0 +1,113 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+.block-nav{
+  display: flex;
+  justify-content: center;
+}
+/* Pushes everything after the 1st icon toward the center */
+.block-nav > :first-child {
+  margin-right: 11%;
+}
+/* Balances the right side so Icons 2 & 3 stay centered */
+.block-nav > :last-child {
+  margin-right: auto;
+}
+.preview-container {
+  display:grid;
+  grid-template-rows: auto 81% 7%;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.buttons-and-meta{
+  height: fit-content;
+  width: 100%;
+  display:grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+}
+.action-fun-but{      
+    width: fit-content;
+}
+.previewed-file-meta {
+  height: fit-content;
+  min-height: 28px;
+  border: 0.25px solid var(--border-color);
+  border-radius: 18px;
+  transform: translateX(-50px);
+  align-content: center;
+  padding-inline-start: 20px;
+}
+.preview-center-part {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;   /* Crucial: prevents wide tables from pushing the right panel off-screen */
+  height: 100%;
+  min-height: 0;
+  background-color: var(--bg-c-pg);
+}
+.table-wrapper {
+    height: 100%;
+    width: 99%;
+    overflow-y: auto; /* TABLE VERTICAL BAR */
+    overflow-x: auto; /* TABLE HORIZONTAL BAR */
+    margin-top: 1px;
+}
+.table-wrapper table {
+  margin-left: 12px;
+  width: 98%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  padding: 3px;
+  background-color: var(--text-workbench);
+}
+/* Keep headers visible while scrolling down (Sticky Headers) */
+.table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--text-workbench);
+  color: var(--font-color);
+  z-index: 2;
+  border: 0.5px solid;
+}
+.table-wrapper .th, .table-wrapper td {
+  text-align: left;
+  border: 0.5px solid;
+}
+.table-wrapper thead th:first-child {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 3; /* Z-index maior para ficar acima de tudo no cruzamento */
+  background-color: var(--text-workbench);
+  color: var(--font-color);
+}
+/* 1ST COLUMN Configuration */
+.table-wrapper tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--text-workbench);
+  color: var(--font-color);
+}
+.table-resume {
+    height: fit-content;
+    flex-shrink: 0;
+    width: 98%;
+    min-width: 0;   /* Crucial: prevents wide tables from pushing the right panel off-screen */
+    padding: 5px;
+    margin-left: 12px;
+    background-color: var(--bg-c-pg);
+    color: var(--font-color);
+    border: 1px solid var(--border-color);
+    
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    padding-inline-start: 42%;
+}

@@ -1,0 +1,238 @@
+/* ========================================================================
+   EDITOR LAYOUT
+   ======================================================================== */
+.nav-buttons-editor {
+  border-top-left-radius: 18px;
+  border: 1px solid var(--bg-c-pg);
+  
+}
+.editor-page-container,
+.editor-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+/* Zone Definitions */
+/* TOOL BAR */
+.upper-part {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--bg-c-pg);
+  padding: 0;
+  margin: 5px;
+}
+.toolbar {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap; /* Buttons get below one another when there ins't enough space */
+  gap: 3px;
+  width: 100%;
+  max-width: 100%;
+}
+.btn-func {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.toolbar button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.toolbar input {
+  padding: 6px;
+  max-width: 140px;
+}
+.btn-func input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--text-workbench);
+  color: var(--font-color);
+  border: 0.5px solid var(--border-color);
+  border-radius: 18px;
+  padding: 6px 50px 6px 6px;
+  cursor: pointer;
+}
+.btn-func input:hover {
+  background-color: var(--box-hovering);
+}
+
+.visualization-panel {
+    display: flex;
+    flex: 1;    /* Takes all vertical space below toolobar */
+    width: 100%;
+    max-width: 100%;
+    min-height: 0; /* Allows internal vertical scrolling */
+    overflow: hidden;
+}
+/* 4. Center Table Wrapper expands to fill remaining space */
+.center-part {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Takes up 70% when open, and grows up to ~92% when panels close */
+  min-width: 0;   /* Crucial: prevents wide tables from pushing the right panel off-screen */
+  min-height: 0;
+  height: 100%;
+  background-color: var(--bg-c-pg);
+}
+/* Prevents wide tables from breaking the 70-95% boundary layout */
+.table-wrapper {
+  flex: 1; /* Center-part's Whole height above table-resume */
+  width: 100%;
+  overflow-y: auto; /* TABLE VERTICAL BAR */
+  overflow-x: auto; /* TABLE HORIZONTAL BAR */
+  margin-top: 1px;
+  border-top: 1px solid var(--border-color);
+}
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  padding: 3px;
+  background-color: var(--text-workbench);
+}
+/* Keep headers visible while scrolling down (Sticky Headers) */
+.table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-c-pg);
+  color: var(--font-color);
+  z-index: 2;
+  border: 1px solid;
+}
+.table-wrapper .th, .table-wrapper td {
+  text-align: left;
+  border: 1px solid;
+}
+/* 1ST COLUMN's Header
+[Aligns the first header (th) to the left and top (fixed intersection)] */
+.table-wrapper thead th:first-child {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 3; /* Greater Z-index stays above everything at crossiing */
+  background-color: var(--bg-c-pg);
+  color: var(--font-color);
+  border-top: 1px solid var(--font-color);
+  border-right: 1px solid var(--font-color);
+  border-bottom: 1px solid var(--font-color);
+}
+/* 1ST COLUMN Configuration */
+.table-wrapper tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--bg-c-pg);
+  color: var(--font-color);
+  border-left: 1px solid var(--bg-c-pg);
+  border-top: 1px solid var(--font-color);
+  border-right: 1px solid var(--font-color);
+  border-bottom: 1px solid var(--font-color);
+}
+/* Left & Right Panels */
+.lateral-panel-l,
+.lateral-panel-r {
+  display: grid;
+  gap: 0px;
+  width: 15%;                /* Expanded width */
+  min-width: 15%;          /* Keeps expanded panel readable */
+  flex-shrink: 0;            /* Stops the table from squishing open panels */
+  background-color: var(--bg-c-pg);
+  border: 1px solid var(--border-color);
+  padding: 0;
+  overflow-x: hidden;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lateral-panel-l{
+  grid-template-columns: 90% 10%;
+  border-bottom-left-radius: 18px;
+  border-top-left-radius: 18px;
+}
+.lateral-panel-r {
+  grid-template-columns: 10% 90%;
+  border-bottom-right-radius: 18px;
+  border-top-right-radius: 18px;
+}
+/* Collapsed Mini-Rail Width (keeps icons and arrow visible) */
+.lateral-panel-l.collapsed {
+    display: grid;
+    grid-template-columns: 0% 100%;
+    border-right: 1px solid var(--border-color);
+}
+.lateral-panel-r.collapsed {
+    display: grid;
+    grid-template-columns: 100% 0%;
+}
+.lateral-panel-l.collapsed, .lateral-panel-r.collapsed {
+    width: 2.1%;
+    min-width: 5px;/* Prevents panel from vanishing on small screens */
+}
+.brand-name-l {
+  margin-inline-start: 40%;
+}
+.brand-name-r{
+  margin-inline-start: 20%;
+}
+.lateral-panel-header {
+  padding-top: 5px;
+  overflow-x: hidden;
+}
+.drawer {
+  width: max-content;
+}
+/* Tip-Arrow Edge Button */
+.tip-arrow-btn {
+  border: none;
+  padding: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  transition: transform 0.25s ease;
+}
+.arrow-left {
+  align-self: flex-end;      /* Pushes button cleanly to the right edge of the left panel */
+  margin-top: 10px;
+}
+.arrow-right {
+  align-self: flex-start;    /* Pushes button cleanly to the left edge of the right panel */
+  margin-top: 10px;
+}
+/* Rotate arrow when collapsed (fixed missing comma) */
+.lateral-panel-l.collapsed .tip-arrow-btn,
+.lateral-panel-r.collapsed .tip-arrow-btn {
+  transform: rotate(180deg);
+}
+/* Text Label Fade & Collapse (fixed missing comma) */
+.nav-label {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.lateral-panel-r.collapsed .nav-label,
+.lateral-panel-l.collapsed .nav-label {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Main Content Area */
+.main-content {
+flex: 1;
+padding: 32px;
+background: var(--bg-c-pg);
+color: var(--font-color)
+}
+.table-resume {
+  display: flex;
+  justify-content: center; /* Centers inner content horizontally */
+  align-items: center;     /* Centers inner content vertically */
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}

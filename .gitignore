@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask & Session data
+flask_session/
+instance/
+.webassets-cache
+
+# User uploads, generated reports, and test scripts (uncomment if you want these ignored)
+user/exports/
+user/uploads/
+user/reports/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# App system folders
+systemQ/*
+temp_reports/*
+systemQ/.gitkeep
+temp_reports/.gitkeep
+
+# Modules for future use
+data_base_initializer.py
+data_file_db_loader.py

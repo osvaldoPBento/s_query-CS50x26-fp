@@ -1,0 +1,1 @@
+# Kinda python code debbugger for the "s_query" project

@@ -1,0 +1,18 @@
+.index-page-container {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 10% 90%;
+    align-items: center;
+}
+.greeting{
+    justify-self: center;
+}
+.index-main-buttons{
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    justify-self: center;
+}
+/* Hide the default browser file input */
+#file-upload {
+    display: none;
+}

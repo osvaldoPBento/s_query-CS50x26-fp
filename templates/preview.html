@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block title %}Preview{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/preview.css') }}">
+{% endblock %}
+
+{% block plus_navi_button %}
+    <a href="/"class="icon-button tooltip-left" data-tooltip="QUIT Current Work And GO BACK HOME">
+        <img src="{{ url_for('static', filename='images/home1000.png') }}" class="btn-icon-nav">
+    </a>
+{% endblock %}
+
+{% block content %}
+    <div class="preview-container">
+        <div class="buttons-and-meta">
+            <div class="action-fun-but">
+                <form action="/preview" method="POST">
+                    <button type="submit" name="action" value="run_script" class="icon-button element_1 tooltip-left" data-tooltip="RUN SCRIPT on the FILE below">
+                        <img src="{{ url_for('static', filename='images/codeBlocks1000.png') }}" alt="" class="btn-icon-nav">
+                    </button>
+                        <select class="select_2" name='runQueryName'>
+                            <option value="" disabled selected>Run This Query...</option>
+                            {% for script in scripts_saved %}
+                                <option value="{{ script }}">{{ script }}</option>
+                            {% endfor %}
+                        </select>
+                    <a href="/editorPage"class="icon-button" data-tooltip="LOAD ONE File to Work with in EDITOR">
+                        <img src="{{ url_for('static', filename='images/editDocument1000.png') }}" class="btn-icon-nav"> 
+                    </a>
+                    <input type="hidden" name="previewed_file" value="{{filepath}}" />
+                </form>
+            </div>
+            <div class="previewed-file-meta">
+                <a>File Name: {{ filepath }}
+                Your file owns: {{ file_lines }} line(s) and {{ file_content[0] | length }} column(s)
+                See the content of your file below</a>
+            </div>    
+        </div>
+        <div class="preview-center-part">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            {% for column_name in query_data.keys() %}
+                                <th>{{ column_name }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# 2. Finds out the maximum number of rows across all columns to determine how many rows the table will have #}
+                        {% set max_rows = namespace(value=0) %}
+                        {% for column_name, rows in query_data.items() %}
+                            {% if rows | length > max_rows.value %}
+                                {% set max_rows.value = rows | length %}
+                            {% endif %}
+                        {% endfor %}
+                        {% for row_idx in range(max_rows.value) %}
+                            <tr>
+                                {% for column_name, rows in query_data.items() %}
+                                    <td>
+                                        {% if rows[row_idx] is defined %}
+                                            {{ rows[row_idx].content }}
+                                        {% else %}
+
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="table-resume">
+            <p>Total: {{ query_data | length }} and {{ total_lines }} line(s)</p>
+        </div>
+    </div>
+{% endblock %}

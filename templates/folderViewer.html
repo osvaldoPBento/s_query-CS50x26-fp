@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block title %}Folder{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/folder.css') }}">
+{% endblock %}
+
+{% block plus_navi_button %}
+    <a href="/" class="icon-button tooltip-left" data-tooltip="Go Back HOME">
+        <img src="{{ url_for('static', filename='images/home1000.png') }}" class="btn-icon-nav">
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="folder-container">
+    <div class="action-fun-but">      
+        <button type="submit" form="folder-form" name="action" value="run_script_m" class="icon-button tooltip-left" data-tooltip="RUN Script in Selected FILE(S)">
+            <img src="{{ url_for('static', filename='images/precisionManufacturing1000.png') }}" class="btn-icon-nav">
+        </button>
+        <button type="submit" form="folder-form" name="action" value="import_file" class="icon-button" data-tooltip="LOAD Selected FILE in PREVIEW Mode">
+            <img src="{{ url_for('static', filename='images/preview1000.png') }}" class="btn-icon-nav">
+        </button>
+        <button type="submit" form="folder-form" name="action" value="download_file" class="icon-button tooltip-left" data-tooltip="DOWNLOAD Selected FILE(S)">
+            <img src="{{ url_for('static', filename='images/fileSave1000.png') }}" class="btn-icon-nav">
+        </button>
+    </div>
+    <div class="main_section">
+        <form id="folder-form" action="{{ url_for('view_folder', REQ_PATH=current_path) }}" method="POST">
+            <div class="project-folder">
+                <div class="selection-script-block">
+                    <p>(TRANSFORM multiple files at once:)</p>
+                </div>
+                <div class="proj-fol-parag">
+                    <p>(Visualize one File at time:)</p>
+                </div>
+                <div class="download_files">
+                    <p>(Download Checked Files:)</p>
+                </div>
+            </div>
+            <div class="visualization">
+                <div class="one">
+                    <div class="select-script-drop-down">
+                    <select name='dropdown_selection' class="tooltip-left" data-tooltip="Drop-down script selection">
+                            <option value="{{ scripts_saved[0] }}" selected>{{ scripts_saved[0] }}</option>
+                            {% for script in scripts_saved[1:] %}
+                                <option value="{{ script }}">{{ script }}</option>
+                            {% endfor %}
+                    </select>
+                    </div>
+                </div>
+                <div class="two">
+                    <div class="folder-adress-bar">
+                        <div class="folder-nav-back-but-holder">
+                            {% if parent_path is not none %}
+                                <a href="{{ url_for('view_folder', REQ_PATH=parent_path) }}" class="icon-button tooltip-left" data-tooltip="Go up to parent folder">
+                                    <img src="{{ url_for('static', filename='images/keyboardArrowLeft1000.png') }}" class="btn-icon-2">
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="folder-nav-info">
+                            <p>treattext/{{ current_path }}</p>
+                        </div>
+                    </div>
+                    <div class="folders-icon">
+                        <ul>
+                            {% for item in items %}
+                                <li>
+                                    {% if item.is_dir %}
+                                        <img src="{{ url_for('static', filename='images/folder1000.png') }}" class="btn-icon-2 icon-list">
+                                    {% else %}
+                                        <img src="{{ url_for('static', filename='images/description1000.png') }}" class="btn-icon-2 icon-list">
+                                    {% endif %}
+                                    {% if not item.is_dir %}
+                                        <input class="text-list" type="checkbox" name="selected" value="{{ item.rel_path }}">
+                                    {% endif %}
+                                    <a href="/fileFolder/{{ item.rel_path }}">{{ item.name }}</a>
+                                </li>
+                            {% else %}
+                                <li>This an empty folder.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

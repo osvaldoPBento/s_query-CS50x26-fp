@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <script src="{{ url_for('static', filename='index_uploader.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <div class="index-page-container">
+        <div class="greeting">
+            <h1>Welcome to the Query Editor!</h1>
+        </div>
+        <div class="index-main-buttons">
+            <form action="/" method="POST">
+                <a href="/fileFolder" class="icon-button" data-tooltip="OPEN FOLDER to SELECT a WORKFLOW">
+                    <img src="{{ url_for('static', filename='images/openFolder1000.png') }}" class="btn-icon">
+                </a>
+            </form>
+            <form id="upload-form" action="/uploader" method="POST" enctype="multipart/form-data">
+                <label for="file-upload" class="custom-file-btn icon-button" id="btn-label" data-tooltip="Upload files to the 's_query' system">
+                    <img src="{{ url_for('static', filename='images/uploadFile1000.png') }}" class="btn-icon">
+                </label>
+                <input id="file-upload" type="file" name="files" multiple accept=".txt,.csv">
+            </form>
+            <button type="button" id="theme-btn" class="icon-button" data-tooltip="Switch between Light or Dark Theme">
+                <img src="{{ url_for('static', filename='images/lightMode1000.png') }}" class="btn-icon icon-sun">
+                <img src="{{ url_for('static', filename='images/darkMode1000.png') }}" class="btn-icon icon-moon">
+            </button>
+        </div>
+    </div>
+{% endblock %}

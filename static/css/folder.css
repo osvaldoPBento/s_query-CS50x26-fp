@@ -1,0 +1,189 @@
+.block-nav{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    border: 0.25px solid var(--border-color);
+    border-radius: 18px;
+}
+/* Pushes everything after the 1st icon toward the center */
+.block-nav > :first-child {
+  margin-right: 11%;
+}
+/* Balances the right side so Icons 2 & 3 stay centered */
+.block-nav > :last-child {
+  margin-right: auto;
+}
+.folder-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.action-fun-but {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+}
+.main_section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#folder-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.project-folder {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+}
+.visualization {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  min-height: 0;
+  overflow: hidden;
+}
+.two {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 12px;
+  box-sizing: border-box;
+}
+.selection-script-block{
+  padding: 10px 50px;
+}
+.select-script-drop-down{
+  margin-top: 5px;
+  padding: 10px;
+}
+.folder-adress-bar{
+  flex-shrink: 0; /* Locks the address bar at the top; prevents overlap */
+  min-height: 45px;
+  height: fit-content;
+  display: grid;
+  grid-template-columns: 50px 500px;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background-color: var(--bg-c-pg);
+}
+.folder-nav-info{
+  height: fit-content;
+  padding: 6px 15px;
+  background-color: var(--text-workbench);
+  border-radius: 18px;
+}
+.folders-icon {
+  flex: 0 1 auto;              /* Shrinks when few items | caps at bottom when many items */
+  min-height: 0;               /* Triggers your custom thin scrollbar inside .folders-icon */
+  width: 99%;
+  margin-top: 5px;
+  padding: 10px 40px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border-radius: 18px;
+  background-color: var(--text-workbench);
+  box-sizing: border-box;
+}
+/* 1. Remove bullets and default indentation */
+.folders-icon ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+/* 2. Align icon, checkbox, and text inline on one row */
+.folders-icon li {
+  display: flex;
+  align-items: center;      /* Vertically centers the icon, checkbox, and text */
+  gap: 10px;                /* Clean spacing between icon, checkbox, and link */
+  padding: 6px 0;           /* Optional: breathing room between rows */
+}
+/* 3. Ensure consistent icon dimensions */
+.folders-icon .icon-list {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  flex-shrink: 0;           /* Prevents the icon from squishing if text is long */
+}
+/* 4. Optional: Keep link text clean */
+.folders-icon li a {
+  text-decoration: none;
+  color: inherit;
+}
+.folders-icon li a:hover {
+  text-decoration: underline;
+}
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 3px;
+  background-color: var(--bg-c-pg);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: background-color 0.15s ease;
+}
+/* Checked state */
+input[type="checkbox"]:checked {
+  background-color: var(--text-workbench);
+  border-color: var(--text-workbench)
+}
+/* Iconic checkmark icon */
+input[type="checkbox"]::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background-color: var(--font-color);
+  transform: scale(0);
+  transition: transform 0.12s ease-in-out;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+/* Optional: Subtle hover feedback */
+input[type="checkbox"]:hover {
+  filter: brightness(1.08);
+}
+/* Keyboard accessibility focus ring */
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--font-color);
+  outline-offset: 2px;
+}
+/* Default & Visited state (stops links from turning purple) */
+a,
+a:visited {
+  color: var(--border-color);
+  text-decoration: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  font-weight: 500;               
+  transition: color 0.15s ease;   
+}
+/* Hover & Keyboard Focus state */
+a:hover,
+a:focus-visible {
+  color: var(--link-hoovering);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Active (while being clicked) */
+a:active {
+  color: var(--link-hoovering);
+}
