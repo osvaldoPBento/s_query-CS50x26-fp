@@ -80,7 +80,7 @@ Transform a single guide file step-by-step, save the resulting table, or export 
 ## Project Structure
 
 ```text
-s_query/
+s_query-CS50x26-fp/
 ├── .gitignore                    # Excluded local environments, sessions, and user data
 ├── requirements.txt              # Python package dependencies
 ├── app.py                        # Main Flask routes and session state
@@ -97,12 +97,18 @@ s_query/
 │   ├── theme.js                  # Light/Dark mode persistence
 │   └── css/                      # Page-specific stylesheets (editor, folder, index, preview, report, style)
 └── templates/
-    ├── layout.html               # Base Jinja2 template
-    ├── index.html                # Upload & landing page
-    ├── folderViewer.html         # File browser & batch runner UI
-    ├── preview.html              # Pre-editor file summary view
-    ├── editorPage.html           # Interactive transformation workspace
-    └── reports.html              # Exported report viewer
+│   ├── layout.html               # Base Jinja2 template
+│   ├── index.html                # Upload & landing page
+│   ├── folderViewer.html         # File browser & batch runner UI
+│   ├── preview.html              # Pre-editor file summary view
+│   ├── editorPage.html           # Interactive transformation workspace
+│   └── reports.html              # Exported report viewer
+├── systemQ/                       # Internal system query definitions and state (auto-managed)
+├── temp_reports/                 # Temporary report artifacts generated during execution (auto-managed)
+└── user/
+    ├── uploads/                  # Uploaded source files
+    ├── exports/                  # Exported transformed tables
+    └── reports/                  # Generated summary reports
 ```
 
 ---
@@ -118,7 +124,7 @@ s_query/
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/osvaldPBento/s_query-CS50x26-fp.git
-   cd project
+   cd s_query-CS50x26-fp
    ```
 
 2. **Create and activate a virtual environment:**
@@ -153,6 +159,14 @@ s_query/
 ---
 ## License
 
+
 Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+## Author
+
+**Osvaldo P. Bento**  
+* GitHub: [github.com/osvaldoPBento](https://github.com/osvaldoPBento)
+* Repository: [s_query-CS50x26-fp](https://github.com/osvaldoPBento/s_query-CS50x26-fp)
 
 ---
