@@ -31,5 +31,6 @@ systemQ/.gitkeep
 temp_reports/.gitkeep
 
 # Modules for future use
+code_tester.py
 data_base_initializer.py
 data_file_db_loader.py
