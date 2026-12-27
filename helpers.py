@@ -564,6 +564,14 @@ def query_script_writer(applied_steps, filename):
             var_repr = get_n_vars(var_repr, 1)
         if function_name == "delete_table_rows":
             var_repr = get_n_vars(var_repr, 2)
+        if function_name == "sample_column_content":
+            col_name = quote_str_vars(variables[0])
+            list_type = variables[1]
+            if list_type == "Descontinuous":
+                indices = ", ".join(str(v) for v in variables[2:])
+                var_repr = f"{col_name}, '{list_type}', '{indices}'"
+            else:
+                var_repr = ", ".join([quote_str_vars(v) for v in variables])
 
         codes = {
             # System functions:
